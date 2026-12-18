@@ -1,0 +1,16 @@
+Document Title: IMD Weather Advisories & Cyclone / Heavy Rainfall Warning Protocols
+Resource Type: Weather Advisories
+Authority: India Meteorological Department (IMD) & Central Water Commission (CWC)
+Reference Code: ADV-IMD-2025
+
+1. IMD Four-Stage Cyclone Warning System
+- Stage 1 (Pre-Cyclone Watch - Yellow): Issued 72 hours in advance of expected adverse weather. Fishermen are advised not to venture into deep sea; district authorities begin preparedness checks.
+- Stage 2 (Cyclone Alert - Orange): Issued at least 48 hours before commencement of adverse coastal weather. Indicates expected wind speeds and storm surge zones; evacuation planning and shelter readiness activated.
+- Stage 3 (Cyclone Warning - Red): Issued at least 24 hours before landfall. Urgent evacuation of vulnerable coastal settlements, suspension of rail/road traffic in high-risk corridors, and deployment of NDRF/SDRF teams.
+- Stage 4 (Post-Landfall Outlook): Issued 12 hours before landfall detailing inland heavy rainfall, gale wind progression, and river basin flood risks after cyclone crossing.
+
+2. Rainfall Color-Coded Alerts and Actions
+- Green (No Warning): No severe weather expected.
+- Yellow (Be Updated): Heavy rainfall (64.5-115.5 mm/day). Monitor local bulletins and clear stormwater drains.
+- Orange (Be Prepared): Very heavy rainfall (115.6-204.4 mm/day). Avoid non-essential travel, prepare emergency kits, and alert low-lying settlements.
+- Red (Take Action): Extremely heavy rainfall (>204.4 mm/day) with flash flood and landslide danger. Immediate evacuation from floodplains and unstable hill slopes required.

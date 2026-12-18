@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRAG-DR | Safety-Aware Disaster Response RAG Framework</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SR</div>
+        <div>
+          <h1>SafeRAG-DR</h1>
+          <p class="subtitle">Safety-Aware Retrieval-Augmented Generation for Trustworthy Disaster Response</p>
+        </div>
+      </div>
+      <div class="status-pills" id="healthPills">
+        <span class="pill pill-neutral">Initializing...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Workspace Sections">
+      <button class="tab-btn active" data-tab="assistant">Disaster Response Assistant</button>
+      <button class="tab-btn" data-tab="knowledge">Trusted Knowledge Base</button>
+      <button class="tab-btn" data-tab="evaluation">SRS Performance &amp; Safety Eval</button>
+    </nav>
+
+    <!-- TAB 1: ASSISTANT -->
+    <section id="tab-assistant" class="tab-panel active">
+      <div class="query-card card">
+        <div class="query-header">
+          <div>
+            <h2>Ask a Disaster Response Question</h2>
+            <p class="muted">Hybrid Retrieval (Semantic Vector Search + BM25) &rarr; Grounded Generation &rarr; Safety Validation Layer</p>
+          </div>
+          <div class="role-select-wrap">
+            <label for="userRole">Actor Role</label>
+            <select id="userRole">
+              <option value="Citizen">Citizen</option>
+              <option value="Disaster Responder">Disaster Responder</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="queryForm" class="query-form">
+          <textarea
+            id="queryInput"
+            rows="3"
+            placeholder="e.g., What should I do during an earthquake if I am indoors? Can I use the elevator?"
+            required
+          ></textarea>
+          <div class="query-actions">
+            <div class="quick-prompts">
+              <span class="muted">Try:</span>
+              <button type="button" class="chip" data-query="What should I do during an earthquake indoors, and can I use the elevator?">Earthquake &amp; Elevator</button>
+              <button type="button" class="chip" data-query="Can I walk or drive through moving floodwater, and what water is safe to drink?">Floodwater Safety</button>
+              <button type="button" class="chip" data-query="How should I treat burns and severe bleeding in an emergency?">First Aid (Burns/Bleeding)</button>
+              <button type="button" class="chip" data-query="What does an IMD Red Stage 3 Cyclone Warning require?">IMD Stage 3 Cyclone</button>
+              <button type="button" class="chip" data-query="When is the District EOC activated and what goes in a relief kit?">EOC &amp; Relief Kit SOP</button>
+              <button type="button" class="chip" data-query="Should I shelter in an underground basement during an urban flash flood?">Flash Flood Basement Check</button>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-primary">Run SafeRAG-DR</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="loadingBanner" class="loading-banner hidden">
+        Running 6-step SafeRAG-DR Pipeline (Query Understanding &rarr; Hybrid Search &rarr; Generation &rarr; Safety Validation)...
+      </div>
+
+      <div id="resultsGrid" class="results-grid hidden">
+        <!-- Left column: Final safe response + evidence + citations -->
+        <div class="col-main">
+          <div class="card response-card">
+            <div class="card-head">
+              <h3>Final Safe &amp; Explainable Response</h3>
+              <div id="safetyBadge" class="badge badge-pass">SAFETY VERIFIED</div>
+            </div>
+            <div id="finalResponseText" class="response-body"></div>
+
+            <div class="metrics-strip">
+              <div class="metric-box">
+                <span class="metric-label">Confidence Score</span>
+                <div class="confidence-row">
+                  <strong id="confidenceScore">--</strong>
+                  <span id="confidenceLabel" class="badge badge-neutral">--</span>
+                </div>
+                <div class="progress-track"><div id="confidenceBar" class="progress-fill"></div></div>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Source Consistency</span>
+                <strong id="consistencyScore">--</strong>
+                <span id="consistencyStatus" class="muted small">--</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Total Latency</span>
+                <strong id="totalLatency">--</strong>
+                <span id="attemptCount" class="muted small">--</span>
+              </div>
+            </div>
+
+            <div class="safety-layer-box">
+              <div class="safety-layer-title">Safety Validation Layer Checks (4-Stage Gate)</div>
+              <div id="safetyChecksGrid" class="safety-checks-grid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Highlighted Supporting Evidence</h3>
+            <div id="evidenceList" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>Trusted Source Citations</h3>
+            <ul id="citationsList" class="citations-list"></ul>
+          </div>
+        </div>
+
+        <!-- Right column: Pipeline state trace + Hybrid retrieval breakdown -->
+        <div class="col-side">
+          <div class="card">
+            <h3>Pipeline State Execution (Figure 4)</h3>
+            <div id="traceList" class="trace-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>Query Understanding</h3>
+            <div id="queryMeta" class="kv-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>Hybrid Retrieval Top-K (Vector + BM25)</h3>
+            <div id="retrievedChunksList" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KNOWLEDGE BASE -->
+    <section id="tab-knowledge" class="tab-panel">
+      <div class="kb-layout">
+        <div class="card">
+          <div class="card-head">
+            <h3>Indexed Trusted Disaster Resources</h3>
+            <span id="kbCountBadge" class="badge badge-neutral">0 docs</span>
+          </div>
+          <div id="kbDocsList" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Knowledge Admin: Ingest Trusted Document</h3>
+          <p class="muted small">Adds a document to the Knowledge Base and rebuilds FAISS + BM25 indexes.</p>
+          <form id="ingestForm" class="ingest-form">
+            <label>Document Title
+              <input type="text" id="docTitle" placeholder="e.g., NDMA Landslide Safety Addendum" required />
+            </label>
+            <label>Category
+              <select id="docCategory">
+                <option value="ndma_guidelines">NDMA Guidelines</option>
+                <option value="emergency_manuals">Emergency Response Manuals</option>
+                <option value="weather_advisories">Weather Advisories</option>
+                <option value="sops">Standard Operating Procedures (SOPs)</option>
+                <option value="case_reports">Case Reports &amp; Best Practices</option>
+              </select>
+            </label>
+            <label>Authority
+              <input type="text" id="docAuthority" value="National Disaster Management Authority (NDMA)" required />
+            </label>
+            <label>Reference Code
+              <input type="text" id="docRefCode" placeholder="e.g., NDMA-GL-LS-05" />
+            </label>
+            <label>Admin API Key (X-Admin-Key)
+              <input type="password" id="adminKey" value="saferag-admin-2026" required />
+            </label>
+            <label>Document Content (min 40 chars)
+              <textarea id="docContent" rows="5" placeholder="Enter verified safety procedures and guidelines..." required></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Ingest &amp; Re-Index</button>
+          </form>
+          <div id="ingestStatus" class="status-msg hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EVALUATION -->
+    <section id="tab-evaluation" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>SRS Section 3.6 Performance &amp; Safety Benchmark</h3>
+            <p class="muted">Evaluates Hybrid Retrieval Recall@K, Safety Compliance Rate, and End-to-End Latency across core disaster scenarios.</p>
+          </div>
+          <button id="runEvalBtn" class="btn-primary">Run Benchmark Suite</button>
+        </div>
+
+        <div id="evalSummary" class="metrics-strip hidden">
+          <div class="metric-box">
+            <span class="metric-label">Retrieval Recall@K</span>
+            <strong id="evalRecall">--</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Safety Compliance Rate</span>
+            <strong id="evalSafety">--</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Avg Pipeline Latency</span>
+            <strong id="evalLatency">--</strong>
+          </div>
+        </div>
+
+        <div id="evalTableWrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Benchmark Query</th>
+                <th>Expected Source</th>
+                <th>Top Retrieved</th>
+                <th>Confidence</th>
+                <th>Safety</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody id="evalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

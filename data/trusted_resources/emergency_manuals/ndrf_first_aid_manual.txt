@@ -1,0 +1,19 @@
+Document Title: Emergency Response Manual - First Aid, Triage, and Evacuation Procedures
+Resource Type: Emergency Response Manuals
+Authority: National Disaster Response Force (NDRF) & Red Cross Joint Field Manual
+Reference Code: ERM-NDRF-2025
+
+1. Immediate First Aid in Disaster Emergencies
+- Scene Safety First: Before approaching a casualty, verify the area is free from active electrical hazards, structural collapse, rising water, or toxic fumes.
+- Severe Bleeding Control: Apply firm, direct pressure over the wound using a clean cloth or sterile dressing. Elevate the injured limb if no fracture is suspected. Do not remove soaked dressings; place additional layers on top.
+- Burns Management: Cool minor thermal burns under clean, cool running water for at least 15-20 minutes. Do NOT apply ice, butter, toothpaste, oil, or turmeric directly to burn wounds, as this traps heat and increases infection risk.
+- Suspected Spinal or Neck Injury: Do not move or twist the victim unless there is immediate life-threatening danger (such as fire or imminent collapse). Stabilize the head and neck in alignment and wait for trained medical responders.
+- Fractures: Immobilize the injured area using a padded splint above and below the joint without forcing misaligned bones back into place.
+
+2. Electrical Shock and Drowning Response
+- For electrical shock victims, NEVER touch the person while they remain in contact with a live electrical source. Switch off the power source or use a dry non-conductive wooden/plastic pole to separate the wire before administering CPR or first aid.
+- For near-drowning victims rescued from floodwaters, check responsiveness and breathing; initiate rescue breathing and CPR immediately if unresponsive and not breathing normally, and keep the person warm.
+
+3. Mass Evacuation and Shelter Registration
+- Account for all family members and report missing persons to the Incident Command Post (ICP) or shelter coordinator.
+- Maintain separate sanitation, clean drinking water, and medical isolation zones within emergency shelters to prevent post-disaster communicable disease outbreaks.

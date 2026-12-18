@@ -1,0 +1,18 @@
+Document Title: Standard Operating Procedure (SOP) - Emergency Operations Center (EOC) & Relief Distribution
+Resource Type: Standard Operating Procedures (SOPs)
+Authority: State Disaster Management Authority (SDMA) Operational Manual
+Reference Code: SOP-EOC-04
+
+1. Triggering and Activating the Emergency Operations Center (EOC)
+- Upon receipt of an Orange or Red weather alert or seismic event >= Magnitude 5.0 near populated zones, the District Collector / Incident Commander activates the District EOC within 30 minutes.
+- Establish multi-agency communication desk linking Police (112), Fire & Rescue (101), Ambulance/Medical (108), SDRF/NDRF, Electricity Board, and Public Works Department.
+
+2. Search, Rescue, and Relief Distribution SOP
+- Prioritize life-saving rescue operations within the first 72 hours ("Golden Period"), targeting trapped individuals, hospitals, schools, and vulnerable populations.
+- Verify structural safety and road accessibility before dispatching heavy relief convoys; use alternate air/boat corridors when roads are submerged or blocked by landslides.
+- Relief kits must standardize safe drinking water (minimum 3 liters per person per day), ready-to-eat food packets, chlorine tablets, ORS sachets, tarpaulins, and hygiene kits.
+- Log all rescued individuals and relief disbursements in the EOC tracking register to avoid duplication and ensure equitable distribution.
+
+3. Landslide Emergency SOP
+- Monitor slope cracks, bulging retaining walls, sudden muddy stream flow, or tilting trees as imminent landslide precursors.
+- Evacuate downhill structures immediately upon precursor detection; do not return to landslide zones until geotechnical clearance is granted.

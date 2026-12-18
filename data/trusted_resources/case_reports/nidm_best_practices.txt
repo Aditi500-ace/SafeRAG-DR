@@ -1,0 +1,15 @@
+Document Title: Case Reports & Best Practices - Urban Flood & Cyclone Early Evacuation Lessons
+Resource Type: Case Reports & Best Practices
+Authority: NIDM Disaster Lessons Learned Repository
+Reference Code: CR-NIDM-2025
+
+1. Urban Flood Management Best Practices
+- Rapid dissemination of hyper-local waterlogging alerts via Common Alerting Protocol (CAP) SMS and community sirens significantly reduces commuter entrapment in underpasses and basements.
+- Pre-positioning high-capacity dewatering pumps and inflatable rescue boats at known urban flood hotspots cuts response times by over 50%.
+- Strict enforcement of basement parking evacuation during Red rainfall alerts prevents vehicle submersion and drowning casualties in underground garages.
+- Best Practice: Never shelter in underground basements or ground-floor parking garages during flash floods; move vertically to upper floors or designated high-ground community centers.
+
+2. Cyclone Phailin & Fani Evacuation Best Practices
+- Last-mile warning delivery through local volunteers, loudspeakers, and multilingual SMS enabled evacuation of over 1 million residents ahead of landfall, drastically minimizing fatalities.
+- Maintaining backup solar microgrids and satellite phones at cyclone shelters guarantees uninterrupted communication when cellular towers and grid power fail.
+- Pre-stocking shelters with potable water, pediatric nutrition, and essential medicines eliminates critical supply gaps during the first 48 hours post-landfall.

@@ -1,0 +1,17 @@
+# Python / Virtualenv
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Environment & Secrets
+.env
+
+# Runtime generated indexes & local cached weights
+storage/
+models/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
